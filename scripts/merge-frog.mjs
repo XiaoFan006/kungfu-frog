@@ -14,7 +14,7 @@ const buffers = [];
 for (const name of PARTS) {
   const buf = await readFile(join(modelsDir, name));
   buffers.push(buf);
-  console.log();
+  console.log(`读取 ${name}  ${(buf.length / 1024 / 1024).toFixed(2)} MB`);
 }
 
 const merged = Buffer.concat(buffers);
@@ -22,8 +22,8 @@ const sha = createHash('sha256').update(merged).digest('hex');
 const out = join(modelsDir, 'kungfu_frog.glb');
 await writeFile(out, merged);
 
-console.log();
-console.log();
+console.log(`\n合并完成 -> models/kungfu_frog.glb  ${(merged.length / 1024 / 1024).toFixed(2)} MB`);
+console.log(`sha256  ${sha}`);
 if (sha !== EXPECTED_SHA) {
   console.error('⚠ 校验失败：哈希与清单不一致，文件可能损坏');
   process.exit(1);
